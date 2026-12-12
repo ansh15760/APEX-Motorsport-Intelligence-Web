@@ -1,0 +1,657 @@
+:root {
+  --apex-bg: #101114;
+  --apex-sidebar: #15161b;
+  --apex-card: #1a1b21;
+  --apex-border: #2a2b33;
+  --apex-red: #e10600;
+  --apex-text: #f5f5f5;
+  --apex-muted: #a1a1aa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--apex-bg);
+  color: var(--apex-text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Titillium Web", Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  margin: 0 0 12px;
+}
+
+h2 {
+  font-size: 24px;
+  margin-top: 28px;
+}
+
+h3 {
+  font-size: 19px;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background: var(--apex-sidebar);
+  border-right: 1px solid var(--apex-border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar-inner {
+  padding: 24px 16px;
+}
+
+.apex-brand {
+  font: 900 42px "Titillium Web", Arial, sans-serif;
+  letter-spacing: -2px;
+  line-height: 1;
+}
+
+.apex-brand span {
+  color: var(--apex-red);
+}
+
+.sidebar-caption {
+  font-size: 12px;
+  color: var(--apex-muted);
+  margin-top: 6px;
+  letter-spacing: 0.4px;
+}
+
+.field-label {
+  display: block;
+  font-size: 13px;
+  color: #d4d4d8;
+  margin: 18px 0 6px;
+}
+
+.nav-group {
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: var(--apex-muted);
+  margin: 18px 0 8px;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: left;
+  color: var(--apex-text);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: #23252c;
+  border-color: #454650;
+  color: #fff;
+}
+
+.nav-btn.active {
+  background: #a90913;
+  color: #fff;
+  border-color: var(--apex-red);
+  box-shadow: inset 3px 0 #ff6666;
+}
+
+.source-badge {
+  margin-top: 8px;
+  font-size: 11px;
+  color: #8f94a0;
+}
+
+/* MAIN CONTENT */
+.main-content {
+  flex: 1;
+  min-width: 0;
+  max-width: 1700px;
+  padding: 32px clamp(16px, 3vw, 48px) 32px;
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid var(--apex-border);
+  margin: 24px 0;
+}
+
+.apex-select,
+.apex-input {
+  width: 100%;
+  background: #1a1b21;
+  color: var(--apex-text);
+  border: 1px solid var(--apex-border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 14px;
+  outline: none;
+}
+
+.apex-select:focus,
+.apex-input:focus {
+  border-color: var(--apex-red);
+}
+
+.apex-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--apex-border);
+  background: #20222a;
+  color: var(--apex-text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.apex-btn:hover:not(:disabled) {
+  border-color: var(--apex-red);
+  background: #272933;
+}
+
+.apex-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.apex-btn.primary {
+  background: #a90913;
+  border-color: var(--apex-red);
+}
+
+/* HERO */
+.hero {
+  background: var(--apex-card);
+  border: 1px solid var(--apex-border);
+  border-left: 4px solid var(--apex-red);
+  padding: 24px 32px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.08;
+  margin: 8px 0;
+}
+
+.hero p {
+  color: var(--apex-muted);
+  margin: 8px 0 0;
+}
+
+.eyebrow {
+  color: #ff6666;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+/* METRIC CARDS */
+.metric-grid {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.metric-grid.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.metric-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.metric-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.metric-card {
+  background: var(--apex-card);
+  border: 1px solid var(--apex-border);
+  border-radius: 12px;
+  padding: 16px;
+  min-height: 112px;
+  transition: transform 0.18s ease, border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.metric-label {
+  font-size: 13px;
+  color: var(--apex-muted);
+  margin-bottom: 8px;
+}
+
+.metric-value {
+  font-family: "Titillium Web", Arial, sans-serif;
+  font-weight: 700;
+  font-size: clamp(20px, 2vw, 30px);
+  overflow-wrap: anywhere;
+}
+
+/* DRIVER AND TEAM GRIDS */
+.driver-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 4px 0 16px;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  padding: 4px 0 16px;
+}
+
+.driver-card,
+.team-card {
+  background: var(--apex-card);
+  border: 1px solid var(--apex-border);
+  border-radius: 12px;
+  overflow: hidden;
+  border-top: 4px solid var(--team, #888c99);
+  min-width: 0;
+  transition: transform 0.18s ease, border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.driver-card:hover,
+.team-card:hover,
+.metric-card:hover {
+  transform: translateY(-2px);
+  border-color: #a52b30;
+  box-shadow: 0 6px 20px #e106001c;
+}
+
+.driver-photo {
+  height: clamp(200px, 24vw, 330px);
+  background: radial-gradient(ellipse at bottom, #333640, #1a1b21 75%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.driver-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 24%;
+  display: block;
+}
+
+.driver-photo .initials,
+.team-logo .initials {
+  font: 700 64px "Titillium Web", Arial, sans-serif;
+  color: #92949e;
+}
+
+.team-logo .initials {
+  font-size: 28px;
+}
+
+.driver-body {
+  padding: 16px;
+}
+
+.driver-body h3 {
+  margin: 4px 0;
+  font-size: clamp(20px, 2vw, 28px);
+  line-height: 1.15;
+}
+
+.driver-rank {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #b6b7bf;
+  font-weight: 700;
+}
+
+.driver-team {
+  font-size: 14px;
+  color: #c6c7d0;
+  min-height: 24px;
+}
+
+.driver-points {
+  font: 700 38px "Titillium Web", Arial, sans-serif;
+  line-height: 1.1;
+  margin-top: 16px;
+}
+
+.driver-points small {
+  font: 600 11px Arial, sans-serif;
+  color: var(--apex-muted);
+  letter-spacing: 1px;
+}
+
+.team-card {
+  padding: 16px;
+}
+
+.team-logo {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.team-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.team-card h3 {
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+/* CHARTS & TABLES */
+.chart-box {
+  width: 100%;
+  margin: 8px 0 20px;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--apex-border);
+  border-radius: 12px;
+  background: var(--apex-card);
+  margin: 10px 0 20px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.data-table th,
+.data-table td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid #24262e;
+  white-space: nowrap;
+}
+
+.data-table th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--apex-muted);
+  background: #16171d;
+}
+
+.data-table tbody tr:hover {
+  background: #20222a;
+}
+
+.table-logo {
+  height: 26px;
+  max-width: 64px;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+.progress-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 140px;
+}
+
+.progress-track {
+  flex: 1;
+  height: 8px;
+  background: #2a2c35;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--apex-red);
+  border-radius: 999px;
+}
+
+.progress-pct {
+  font-size: 12px;
+  color: var(--apex-muted);
+  width: 36px;
+  text-align: right;
+}
+
+/* CONTROLS & FORMS */
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  margin: 8px 0 12px;
+}
+
+.checkbox-row input {
+  accent-color: var(--apex-red);
+  width: 16px;
+  height: 16px;
+}
+
+.pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 18px;
+}
+
+.driver-pill {
+  border: 1px solid var(--apex-border);
+  background: var(--apex-card);
+  color: var(--apex-text);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.driver-pill.active {
+  background: #2b1518;
+  border-color: var(--apex-red);
+  color: #fff;
+}
+
+.expander {
+  background: var(--apex-card);
+  border: 1px solid var(--apex-border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+}
+
+.expander summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.expander-body {
+  margin-top: 12px;
+}
+
+.notice {
+  background: #1a1c24;
+  border: 1px solid var(--apex-border);
+  border-left: 3px solid #64c4ff;
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #d4d4d8;
+  margin: 10px 0 16px;
+}
+
+.notice.warn {
+  border-left-color: #f59e0b;
+}
+
+.caption {
+  font-size: 12px;
+  color: var(--apex-muted);
+  margin: 6px 0 12px;
+}
+
+.loading-box {
+  padding: 40px;
+  text-align: center;
+  color: var(--apex-muted);
+}
+
+.lab-frame {
+  width: 100%;
+  min-height: 760px;
+  border: 0;
+  border-radius: 12px;
+  background: #101114;
+}
+
+.apex-footer {
+  color: #999aa4;
+  font-size: 12px;
+  padding: 8px 0 16px;
+}
+
+.mobile-menu-btn {
+  display: none;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .team-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .metric-grid.cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .app-shell {
+    flex-direction: column;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 16px 0;
+    align-self: flex-start;
+    background: var(--apex-card);
+    color: var(--apex-text);
+    border: 1px solid var(--apex-border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font: 700 16px "Titillium Web", Arial, sans-serif;
+    cursor: pointer;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 40;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 30;
+  }
+}
+
+@media (max-width: 700px) {
+  .driver-grid,
+  .team-grid,
+  .controls-grid,
+  .metric-grid.cols-3,
+  .metric-grid.cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hero {
+    padding: 16px;
+  }
+  .driver-photo {
+    height: 220px;
+  }
+}
+
+@media (max-width: 480px) {
+  .driver-grid,
+  .team-grid,
+  .controls-grid,
+  .metric-grid.cols-4,
+  .metric-grid.cols-3,
+  .metric-grid.cols-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

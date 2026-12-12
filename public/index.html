@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>APEX.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <button
+        id="mobileMenuBtn"
+        class="mobile-menu-btn"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+      >
+        ☰ APEX.
+      </button>
+
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-inner">
+          <div class="apex-brand">APEX<span>.</span></div>
+          <div class="sidebar-caption">MOTORSPORT INTELLIGENCE</div>
+
+          <label class="field-label" for="seasonSelect">Select Season</label>
+          <select id="seasonSelect" class="apex-select"></select>
+
+          <nav id="navContainer" aria-label="Primary navigation"></nav>
+
+          <hr class="divider" />
+          <div class="sidebar-caption">HISTORICAL DATA / 2021–2025</div>
+          <div id="dataSourceBadge" class="source-badge"></div>
+        </div>
+      </aside>
+
+      <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+
+      <main class="main-content">
+        <div id="pageRoot" class="page-root">
+          <div class="loading-box">Loading season data…</div>
+        </div>
+
+        <hr class="divider" />
+        <footer class="apex-footer">
+          APEX. / Independent Motorsport Analytics
+          <br />
+          Data: Jolpica F1 · Circuit geometries: f1-circuits · Portraits: OpenF1
+          · Logos: SportsDataverse
+          <br />
+          Not affiliated with Formula 1 or Red Bull Racing.
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
